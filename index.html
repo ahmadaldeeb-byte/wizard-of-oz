@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wonderful Wizard of Oz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a school stage show, presented to families on their phones
+   IDEA a magic lantern show along the Yellow Brick Road; every wave of the wand changes the scene
+   PICTURE each cast member's portrait, framed differently every slide
+   COLOUR emerald night ground, gold ink, ruby accent; per-character skies (Kansas sepia, witch violet, Glinda rose)
+   TYPE Cinzel Decorative titles + Lora text, Great Vibes for flourishes, Amiri for the Arabic synopsis
+   LAYOUT one screen; laptop = portrait beside text, phone = portrait on top, text below */
+:root{color-scheme:dark;--em:#0b6e4a;--emd:#04241a;--eml:#7dffc0;--gold:#f6d365;--goldd:#c8901a;--ruby:#e0243f;--cream:#fdf6e3;--ink:#fffaf0}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:#031a12;color:var(--ink);font:17px/1.6 'Lora',Georgia,serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (pointer:fine){body,button{cursor:none}}
+#stage{position:fixed;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;visibility:hidden;
+  padding:calc(64px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(86px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.slide.on{visibility:visible}
+.bg-emerald{background:radial-gradient(ellipse at 50% 10%,#1d8a5f,#0a4d34 50%,#031a12)}
+.bg-kansas{background:radial-gradient(ellipse at 50% 0%,#a57b46,#5a3d1e 55%,#24160a)}
+.bg-night{background:radial-gradient(ellipse at 50% 0%,#5b2a7a,#2a1140 55%,#0d0517)}
+.bg-rose{background:radial-gradient(ellipse at 50% 0%,#f3a6c0,#b04a7c 55%,#3d0f2a)}
+.bg-stage{background:radial-gradient(ellipse at 50% 0%,#a3162b,#4d0912 55%,#160306)}
+.bg-tin{background:radial-gradient(ellipse at 50% 0%,#8fa6a8,#3c5458 55%,#0f1c1e)}
+.bg-straw{background:radial-gradient(ellipse at 50% 0%,#c9a63d,#6b5418 55%,#1f1805)}
+.bg-lion{background:radial-gradient(ellipse at 50% 0%,#d08a3a,#6e3d12 55%,#1f0f03)}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8d0 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 86% 34%,#fff3a0 50%,transparent 51%),radial-gradient(1px 1px at 30% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 56% 82%,#fff8d0 50%,transparent 51%),radial-gradient(1px 1px at 8% 88%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 28%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 72%,#fff3a0 50%,transparent 51%)}
+
+/* reveal */
+.rv{opacity:0}
+.go .rv{animation:rv .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rv{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.go .ch{display:inline-block;animation:chr .5s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--d)}
+.ch{opacity:0}
+@keyframes chr{from{opacity:0;transform:translateY(.5em) scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
+.go .wd{animation:wd .6s ease both;animation-delay:var(--d)}
+.wd{opacity:0}
+@keyframes wd{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+
+/* title */
+.title-wrap{position:relative;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:5vw;align-items:center;width:min(1150px,100%);height:100%}
+.title-wrap .poster{height:100%;max-height:760px;aspect-ratio:1/1.4;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--gold),0 0 60px rgba(125,255,192,.35)}
+.title-wrap .poster img{width:100%;height:100%;object-fit:cover;display:block}
+.pre{font:400 clamp(34px,5vw,64px)/1 'Great Vibes',cursive;color:var(--eml);text-shadow:0 0 18px rgba(47,191,127,.8)}
+.big{font:900 clamp(40px,6.6vw,92px)/1.02 'Cinzel Decorative',serif;letter-spacing:-.01em;color:var(--gold);text-shadow:0 3px 0 #3a2a05,0 0 26px rgba(246,211,101,.45)}
+.lead{margin-top:18px;font-size:clamp(16px,1.6vw,20px);color:#e6f5ec;max-width:30em}
+.hint{margin-top:26px;display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:40px;background:var(--ruby);color:#fff;font:700 15px/1 'Cinzel',serif;letter-spacing:.04em;box-shadow:0 0 0 2px var(--gold);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(224,36,63,.7)}}
+
+/* story (Arabic, kept as written) */
+.story{width:min(860px,100%);max-height:100%;overflow:auto;background:linear-gradient(#fffdf4,#f5e9c8);color:#24302a;border-radius:18px;padding:clamp(20px,3.4vw,40px);box-shadow:0 0 0 3px var(--goldd),0 0 0 8px var(--em),0 20px 60px rgba(0,0,0,.5);direction:rtl;text-align:right;font-family:'Amiri',serif}
+.story .kick{direction:ltr;text-align:center;font:700 13px/1 'Cinzel',serif;letter-spacing:.12em;color:var(--em)}
+.story h2{font:700 clamp(22px,3vw,32px)/1.8 'Amiri',serif;color:#06402b;text-align:center}
+.story .sub{text-align:center;color:#9a6c0b;margin-top:-6px}
+.scene{margin-top:16px}
+.scene h3{font:700 clamp(20px,2.4vw,26px)/1.7 'Amiri',serif;color:var(--em);display:inline-block;border-bottom:2px solid #d4a82a}
+.scene.fin h3{color:#c8102e}
+.scene p{font-size:clamp(17px,1.9vw,21px);line-height:2.05;text-align:justify}
+.credit{margin-top:14px;padding-top:8px;border-top:1px dashed #d4a82a;color:#06402b;font-weight:700;text-align:left}
+
+/* interlude */
+.inter{text-align:center;position:relative}
+.inter svg{width:min(640px,90vw);height:auto;display:block;margin:0 auto 10px}
+
+/* characters */
+.char{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center;width:min(1180px,100%);height:100%}
+.char.rev .ph{order:2}
+.char{grid-template-rows:minmax(0,1fr)}
+.ph img{max-height:100%}
+.f-circle img{max-height:none}
+.ph{height:100%;max-height:760px;display:grid;place-items:center;min-height:0}
+.ph img{display:block;height:100%;max-width:100%;object-fit:cover;object-position:50% 15%}
+.f-round img{border-radius:20px;aspect-ratio:3/4;box-shadow:0 0 0 3px var(--gold),0 0 0 9px rgba(11,110,74,.9),0 24px 60px rgba(0,0,0,.55)}
+.f-circle img{aspect-ratio:1;border-radius:50%;height:auto;width:min(100%,62vh);box-shadow:0 0 0 4px var(--gold),0 0 0 14px rgba(246,211,101,.18),0 0 80px rgba(246,211,101,.35)}
+.f-arch img{aspect-ratio:3/4.3;border-radius:999px 999px 18px 18px;box-shadow:0 0 0 3px var(--gold),0 0 0 10px var(--em),0 24px 60px rgba(0,0,0,.5)}
+.f-polar .pol{height:88%;max-height:88%;aspect-ratio:3/4.2;background:#fffdf6;padding:14px 14px 64px;transform:rotate(-4deg);box-shadow:0 24px 50px rgba(0,0,0,.55);position:relative;display:flex;flex-direction:column}
+.f-polar .pol img{width:100%;height:auto;flex:1;min-height:0}
+.f-polar .pol span{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:400 30px/1 'Great Vibes',cursive;color:#5a3d1e}
+.f-polar .pol::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(246,211,101,.75);transform:rotate(3deg)}
+.f-gem img{aspect-ratio:3/4;clip-path:polygon(18% 0,82% 0,100% 14%,100% 86%,82% 100%,18% 100%,0 86%,0 14%)}
+.f-gem{filter:drop-shadow(0 0 2px var(--gold)) drop-shadow(0 0 30px rgba(125,255,192,.45))}
+.char.bleed{grid-template-columns:minmax(0,1fr);align-items:end}
+.char.bleed .ph{position:absolute;inset:0;max-height:none}
+.char.bleed .ph img{width:100%;height:100%;object-position:50% 20%}
+.char.bleed .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,20,14,.92),rgba(3,20,14,.55) 45%,transparent 75%),linear-gradient(0deg,rgba(3,20,14,.85),transparent 45%)}
+.char.bleed .tx{position:relative;max-width:560px}
+.tx{min-width:0}
+.tag{display:inline-block;padding:5px 14px;border-radius:30px;background:var(--em);color:var(--gold);font:700 13px/1.3 'Cinzel',serif;letter-spacing:.06em;box-shadow:0 0 0 1px rgba(246,211,101,.6)}
+.tx h2{margin-top:10px;font:900 clamp(30px,4.8vw,64px)/1.05 'Cinzel Decorative',serif;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.by{margin-top:12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.by i{font:400 clamp(24px,2.6vw,32px)/1 'Great Vibes',cursive;color:var(--eml);font-style:normal}
+.by b{font:700 clamp(19px,2vw,26px)/1.2 'Cinzel',serif;color:#fff}
+.tx p{margin-top:14px;font-size:clamp(16px,1.55vw,19px);line-height:1.7;color:#eef6f0;max-width:34em}
+.num{font:600 14px/1 'Cinzel',serif;color:rgba(246,211,101,.8);letter-spacing:.1em}
+
+/* dancers / cast / credits */
+.wide{width:min(1180px,100%);height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:18px;text-align:center}
+.hd h2{font:900 clamp(30px,4.6vw,58px)/1.1 'Cinzel Decorative',serif;color:var(--gold)}
+.hd .s{font:600 13px/1.4 'Cinzel',serif;color:#ffb3bf;letter-spacing:.08em;margin-top:4px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;min-height:0}
+.dphoto{height:100%;max-height:560px;display:grid;place-items:center;min-height:0}
+.dphoto img{max-height:100%;max-width:100%;border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 20px 50px rgba(0,0,0,.5)}
+.names{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.names li{padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(246,211,101,.35);font-weight:600;font-size:clamp(14px,1.4vw,17px)}
+.names li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;min-width:50%}
+.names li::before{content:"✦ ";color:var(--gold)}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;overflow:auto;align-content:center;text-align:left;min-height:0}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(246,211,101,.3)}
+.row .n{font:600 13px/1 'Cinzel',serif;color:var(--gold)}
+.row .c{font-weight:600;font-size:15px;line-height:1.25}
+.row .a{font:700 15px/1.25 'Cinzel',serif;color:var(--eml)}
+.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-content:center;min-height:0;overflow:auto}
+.grp h3{font:700 15px/1.4 'Cinzel',serif;letter-spacing:.1em;color:var(--gold);border-bottom:1px solid rgba(246,211,101,.5);padding-bottom:8px;margin-bottom:10px}
+.grp div{padding:5px 0;font-weight:600;font-size:18px}
+.grp small{display:block;font-style:italic;font-weight:400;color:#ffb3bf;font-size:14px}
+.thanks{grid-column:1/-1;justify-self:center;margin-top:6px;padding:10px 26px;border:1px solid var(--gold);border-radius:12px;background:rgba(255,255,255,.06);font-size:16px}
+.thanks b{color:var(--gold)}
+.fin{text-align:center}
+.fin .quote{font:400 clamp(40px,6vw,84px)/1.1 'Great Vibes',cursive;color:var(--eml);text-shadow:0 0 24px rgba(47,191,127,.7)}
+.fin svg{width:min(260px,60vw);height:auto;margin:10px auto;display:block}
+.again{margin-top:18px;padding:12px 24px;border-radius:40px;border:2px solid var(--gold);background:transparent;color:var(--gold);font:700 15px/1 'Cinzel',serif;letter-spacing:.06em}
+
+/* chrome */
+.bar{position:fixed;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{top:0;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.bot{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.bar button{pointer-events:auto}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,211,101,.6);background:rgba(3,26,18,.6);color:var(--gold);display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.ct{font:600 13px/1 'Cinzel',serif;color:rgba(246,211,101,.85);letter-spacing:.1em}
+.road{flex:1;display:flex;gap:3px;height:12px;max-width:520px}
+.road i{flex:1;border-radius:2px;background:rgba(246,211,101,.18);transition:background .4s}
+.road i.f{background:linear-gradient(#ffe27a,#e0a90f);box-shadow:0 0 6px rgba(246,211,101,.6)}
+.wandbtn{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 40% 35%,#1d8a5f,#06402b);display:grid;place-items:center;box-shadow:0 0 24px rgba(246,211,101,.45)}
+.wandbtn svg{width:40px;height:40px}
+#fx{position:fixed;inset:0;z-index:30;pointer-events:none}
+#wand{position:fixed;left:0;top:0;opacity:0;width:54px;height:54px;z-index:31;pointer-events:none;display:none;transform-origin:0 0}
+@media (pointer:fine){#wand{display:block}}
+#sweep{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#e23b3b 20%,#f58a2a,#f5d33a,#2fb36a,#2e6fdc,#7b3fbf 80%,transparent);mix-blend-mode:screen}
+
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .slide{padding-top:calc(62px + env(safe-area-inset-top,0px));padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .title-wrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;text-align:center;gap:16px}
+  .title-wrap .poster{justify-self:center;height:100%;max-height:52vh}
+  .lead{margin-inline:auto;font-size:15px;margin-top:8px}
+  .hint{margin-top:14px}
+  .char{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;text-align:center}
+  .char.rev .ph{order:0}
+  .by{justify-content:center}
+  .tx p{margin-inline:auto;font-size:15px;line-height:1.6}
+  .f-circle img{width:min(100%,44vh)}
+  .f-polar .pol{padding:10px 10px 46px}
+  .f-polar .pol span{font-size:24px}
+  .char.bleed{grid-template-rows:auto}
+  .char.bleed .tx{text-align:left}
+  .char.bleed .by{justify-content:flex-start}
+  .char.bleed .ph::after{background:linear-gradient(0deg,rgba(3,20,14,.95),rgba(3,20,14,.7) 40%,transparent 70%)}
+  .dgrid{grid-template-columns:1fr;grid-template-rows:auto auto;gap:14px;align-content:center}
+  .dphoto{max-height:none;height:auto}
+  .dphoto img{max-height:27svh}
+  .names{gap:5px}.names li{padding:5px 10px;font-size:14px}
+  .cast{grid-template-columns:1fr;gap:5px;align-content:start}
+  .row{padding:6px 10px}.row .c,.row .a{font-size:13.5px}
+  .cred{grid-template-columns:1fr;gap:12px;align-content:start}
+  .grp div{font-size:16px;padding:2px 0}
+  .wandbtn{width:58px;height:58px}
+  .char:not(.bleed){grid-template-rows:auto auto;align-content:center;gap:12px}
+  .char:not(.bleed) .ph{height:auto;max-height:none}
+  .f-round img,.f-arch img,.f-gem img{height:37svh;width:auto;max-width:100%}
+  .f-circle img{width:min(72vw,36svh)}
+  .f-polar .pol{height:39svh;max-height:none;padding:8px 8px 40px}
+  .tx h2{font-size:clamp(26px,8vw,36px);margin-top:6px}
+  .by{margin-top:6px}
+  .tx p{margin-top:8px;font-size:14.5px;line-height:1.55}
+  .num{display:none}
+  .scene p{font-size:15px;line-height:1.85}
+  .scene{margin-top:8px}
+  .cast .row{padding:4px 10px}
+  .grp h3{margin-bottom:4px;padding-bottom:4px;font-size:13px}
+  .cred .grp div{font-size:15px}
+  .grp small{font-size:12px}
+  .thanks{font-size:14px;padding:8px 14px;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.go .rv,.go .ch,.go .wd{animation:none;opacity:1}.hint{animation:none}}
+</style>
+</head>
+<body>
+
+
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<div id="stage"></div>
+<div id="sweep"></div>
+<canvas id="fx"></canvas>
+<svg id="wand" viewBox="0 0 54 54" aria-hidden="true"><g transform="rotate(-40 6 6)"><rect x="4" y="9" width="5" height="44" rx="2.5" fill="#1b1b1b" stroke="#f6d365" stroke-width="1"/><rect x="4" y="9" width="5" height="7" fill="#f6d365"/></g><path d="M6 0l1.8 4.2L12 6l-4.2 1.8L6 12 4.2 7.8 0 6l4.2-1.8z" fill="#fff6c8"/></svg>
+
+<div class="bar top">
+  <span class="ct" id="ct">1 / 1</span>
+  <div style="display:flex;gap:8px">
+    <button class="ic" id="mute" aria-label="Music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path id="mx" d="M3 3l18 18" style="display:none"/></svg></button>
+    <button class="ic" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</div>
+<div class="bar bot">
+  <button class="ic" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="road" id="road"></div>
+  <button class="wandbtn" id="next" aria-label="Next slide"><svg viewBox="0 0 40 40"><g transform="rotate(40 20 20)"><rect x="18" y="12" width="4.5" height="26" rx="2" fill="#111" stroke="#f6d365" stroke-width="1"/><rect x="18" y="12" width="4.5" height="5" fill="#f6d365"/></g><path d="M12 3l1.6 3.8L17.4 8l-3.8 1.6L12 13.4l-1.6-3.8L6.6 8l3.8-1.2z" fill="#fff6c8"/><circle cx="26" cy="6" r="1.4" fill="#7dffc0"/><circle cx="31" cy="12" r="1" fill="#f6d365"/></svg></button>
+</div>
+
+<script>
+{
+const DATA = {"chars": [{"img": "dorothy", "en": "Dorothy Gale", "actor": "Joud Marar", "tag": "The Heroine", "role": "A farm girl from Kansas, swept away by a cyclone with her little dog Toto to the magical Land of Oz. She follows the Yellow Brick Road to the Emerald City in search of a way home, and learns that there is no place like home.", "cue": "bark"}, {"img": "narrator", "en": "The Narrator", "actor": "Jana Malkawi", "tag": "Storyteller", "role": "The voice that guides the audience through the tale. She opens the story, links the scenes together and narrates Dorothy's journey from the plains of Kansas to the Emerald City and back home again.", "cue": "page"}, {"img": "scarecrow", "en": "The Scarecrow", "actor": "Taleen Hashim", "tag": "Companion", "role": "A straw-stuffed scarecrow Dorothy meets in the cornfields. He longs for a brain, yet throughout the journey he comes up with the cleverest ideas that save his friends.", "cue": "rustle"}, {"img": "tinman", "en": "The Tin Woodman", "actor": "Loreen Al-Qudsy", "tag": "Companion", "role": "A woodman made entirely of tin, rusted stiff until Dorothy frees him with an oil can. He wishes for a heart, though he is the gentlest and most tender-hearted of them all.", "cue": "clank"}, {"img": "lion", "en": "The Cowardly Lion", "actor": "Lamar Al-Qudsy", "tag": "Companion", "role": "The King of the Forest who is afraid of everything! He joins the journey to ask the Wizard for courage, and discovers in the hardest moments that he is braver than he ever believed.", "cue": "roar"}, {"img": "glinda", "en": "Glinda, the Good Witch", "actor": "Kinda Abu Jwieh", "tag": "Witch of the South", "role": "The kind and radiant witch who guides and protects Dorothy along the way, and finally reveals the secret of the magic shoes that can carry her home.", "cue": "bubble"}, {"img": "witch", "en": "The Wicked Witch of the West", "actor": "Tala Al-Assi", "tag": "The Villain", "role": "Dorothy's fearsome enemy, who hunts the four friends across Oz to seize the magic shoes, setting trap after trap, until her story ends with a single bucket of water.", "cue": "cackle"}, {"img": "guardian", "en": "The Guardian of the Gates", "actor": "Dima Asaad", "tag": "Keeper of the Emerald City", "role": "The proud keeper of the Emerald City's shining gates. She makes every visitor wear green spectacles to protect their eyes from the city's dazzling glow, and shares a clever exchange with the Scarecrow about how people often believe what they are told to see.", "cue": "bell"}, {"img": "wizard", "en": "The Wizard of Oz", "actor": "Zaina Meqbel", "tag": "Ruler of the Emerald City", "role": "The great and mysterious ruler of the Emerald City, feared by all and sought out by the friends to grant their wishes, until his secret turns out to be far simpler than anyone imagined.", "cue": "thunder"}, {"img": "auntem", "en": "Aunt Em", "actor": "Ghalia Al-Jaloudi", "tag": "Kansas Family", "role": "Dorothy's loving aunt on the Kansas farm. She is the picture of home and safety that Dorothy longs for throughout her whole adventure.", "cue": "gust"}, {"img": "henry", "en": "Uncle Henry", "actor": "Yara Al-Sheikh Ali", "tag": "Kansas Family", "role": "Aunt Em's husband and keeper of the Kansas farm, a kind and hard-working man who waits for Dorothy's return and welcomes her home.", "cue": "gust"}, {"img": "pianist", "en": "The Pianist", "actor": "Muna Hasheeo", "tag": "Live Music", "role": "The voice and soul of the show. Her live piano carries every song and scene, taking the audience from grey Kansas to the colourful Land of Oz.", "cue": "piano"}], "dancers": ["Salma Ammar", "Mira Alayan", "Duja Samrin", "Salma Slehat", "Lina Abdullah", "Farah Sabana", "Zeina Al-Khatib", "Haya Namrouqa", "Ghina Jaara", "Amani Al-Faqih", "Joud Al-Amiri"], "scenes": [["الْمَشْهَدُ الْأَوَّلُ", "فِي سُهُولِ كَانْسَاسَ الْوَاسِعَةِ، حَيْثُ تُبَاغِتُ عَائِلَةَ دُورُوثِي عَاصِفَةٌ هَوَائِيَّةٌ مُرْعِبَةٌ. يَتِمُّ اقْتِلَاعُ الْمَنْزِلِ الصَّغِيرِ مِنْ جُذُورِهِ وَحَمْلُهُ عَبْرَ الرِّيَاحِ الْعَاتِيَةِ، لِتَجِدَ دُورُوثِي نَفْسَهَا بِرِفْقَةِ كَلْبِهَا «تُوتُو» وَسَطَ أَجْوَاءٍ غَامِضَةٍ، وَتُدْرِكَ بِصَدْمَةٍ أَنَّهَا قَدِ ابْتَعَدَتْ كُلِّيًّا عَنْ مَوْطِنِهَا فِي كَانْسَاسَ."], ["الْمَشْهَدُ الثَّانِي", "تَهْبِطُ دُورُوثِي فِي أَرْضِ أُوزَ السِّحْرِيَّةِ لِتَكْتَشِفَ أَنَّ مَنْزِلَهَا سَقَطَ عَلَى السَّاحِرَةِ الشِّرِّيرَةِ لِلشَّرْقِ وَقَتَلَهَا عَنْ غَيْرِ قَصْدٍ. تَلْتَقِي بِـ «غْلِينْدَا» السَّاحِرَةِ الطَّيِّبَةِ الَّتِي تُخْبِرُهَا بِأَهَمِّيَّةِ الْحِذَاءِ الْفِضِّيِّ لِلسَّاحِرَةِ الرَّاحِلَةِ، وَتَنْصَحُهَا بِسُلُوكِ طَرِيقِ الطُّوبِ الْأَصْفَرِ نَحْوَ مَدِينَةِ الزُّمُرُّدِ لِمُقَابَلَةِ سَاحِرِ أُوزَ الْعَظِيمِ عَلَّهُ يُسَاعِدُهَا فِي الْعَوْدَةِ لِمَنْزِلِهَا، وَتَمْنَحُهَا حَقِيبَةً مُزَوَّدَةً بِمَا قَدْ تَحْتَاجُهُ فِي رِحْلَتِهَا الْخَطِيرَةِ."], ["الْمَشْهَدُ الثَّالِثُ", "أَثْنَاءَ مَسِيرِهَا، تَلْتَقِي دُورُوثِي بِفَزَّاعَةٍ مُعَلَّقَةٍ فِي حَقْلِ قَمْحٍ قَادِرَةٍ عَلَى الْكَلَامِ. تُعَبِّرُ الْفَزَّاعَةُ عَنْ حُزْنِهَا لِافْتِقَادِهَا الْعَقْلَ وَقُدْرَتِهَا عَلَى التَّفْكِيرِ، فَتَدْعُوهَا دُورُوثِي لِلِانْضِمَامِ إِلَيْهَا فِي رِحْلَتِهَا نَحْوَ مَدِينَةِ الزُّمُرُّدِ لِيَطْلُبُوا مِنَ السَّاحِرِ تَلْبِيَةَ أُمْنِيَاتِهِمْ، لِتَبْدَأَ الْفَزَّاعَةُ مُرَافَقَتَهَا بِأُسْلُوبِهَا الذَّكِيِّ وَالْفَلْسَفِيِّ."], ["الْمَشْهَدُ الرَّابِعُ", "تَسْتَمِرُّ الرِّحْلَةُ لِيُصَادِفُوا شَخْصًا مَصْنُوعًا مِنَ الصَّفِيحِ تَجَمَّدَتْ مَفَاصِلُهُ وَلَمْ يَعُدْ قَادِرًا عَلَى الْحَرَكَةِ. بَعْدَ تَزْيِيتِهِ وَمُسَاعَدَتِهِ، يَرْوِي لَهُمْ قِصَّتَهُ الْمُؤْلِمَةَ وَكَيْفَ فَقَدَ قَلْبَهُ، فَتَدْعُوهُ دُورُوثِي لِلِانْضِمَامِ إِلَيْهِمْ لِمُقَابَلَةِ السَّاحِرِ لِيَحْصُلَ عَلَى قَلْبٍ عَاطِفِيٍّ، وَيُوَافِقُ عَلَى الْفَوْرِ مُرَافِقًا إِيَّاهُمْ فِي طَرِيقِهِمْ."], ["الْمَشْهَدُ الْخَامِسُ", "يَعْتَرِضُ أَسَدٌ ضَخْمٌ طَرِيقَ الْأَصْدِقَاءِ وَيُحَاوِلُ إِخَافَتَهُمْ بِزَئِيرِهِ، لٰكِنَّهُ سُرْعَانَ مَا يَتَرَاجَعُ عِنْدَمَا تُوَاجِهُهُ دُورُوثِي بِشَجَاعَةٍ دِفَاعًا عَنْ كَلْبِهَا «تُوتُو». يَكْتَشِفُ الْجَمِيعُ أَنَّ هٰذَا الْأَسَدَ يُعَانِي مِنْ خَوْفٍ شَدِيدٍ مِنْ أَبْسَطِ الْأَشْيَاءِ، كَالظَّلَامِ وَالْحَشَرَاتِ، وَأَنَّهُ يَتَظَاهَرُ بِالْقُوَّةِ فَقَطْ. تَدْعُوهُ دُورُوثِي لِمُرَافَقَتِهِمْ إِلَى مَدِينَةِ الزُّمُرُّدِ لِيَطْلُبَ مِنَ السَّاحِرِ مَنْحَهُ الشَّجَاعَةَ الَّتِي يَفْتَقِدُهَا، وَتُذَكِّرُهُ بِأَنَّ قَرَارَهُ بِالْمُضِيِّ قُدُمًا فِي هٰذِهِ الرِّحْلَةِ رَغْمَ خَوْفِهِ هُوَ بِحَدِّ ذَاتِهِ جَوْهَرُ الشَّجَاعَةِ الْحَقِيقِيَّةِ."], ["الْمَشْهَدُ السَّادِسُ", "تَصِلُ جَمَاعَةُ الْأَصْدِقَاءِ الْأَرْبَعَةِ إِلَى أَبْوَابِ مَدِينَةِ الزُّمُرُّدِ اللَّامِعَةِ وَيَطْلُبُونَ مِنَ الْحَارِسِ الدُّخُولَ لِمُقَابَلَةِ السَّاحِرِ. يَفْرِضُ الْحَارِسُ عَلَيْهِمُ ارْتِدَاءَ نَظَّارَاتٍ وَاقِيَةٍ لِحِمَايَةِ عُيُونِهِمْ مِنْ شِدَّةِ بَرِيقِ الْمَدِينَةِ، لِيَدُورَ حِوَارٌ فَلْسَفِيٌّ ذَكِيٌّ بَيْنَ الْفَزَّاعَةِ وَالْحَارِسِ حَوْلَ كَيْفَ أَنَّ النَّاسَ غَالِبًا مَا يُصَدِّقُونَ مَا يُفْرَضُ عَلَيْهِمْ رُؤْيَتُهُ."], ["الْمَشْهَدُ السَّابِعُ", "تَقِفُ الْمَجْمُوعَةُ أَمَامَ السَّاحِرِ الْعَظِيمِ وَتَعْرِضُ عَلَيْهِ طَلَبَاتِهَا الْمُخْتَلِفَةَ. يَشْتَرِطُ السَّاحِرُ عَلَيْهِمْ لِقَاءَ تَنْفِيذِ مَطَالِبِهِمْ أَنْ يُثْبِتُوا جَدَارَتَهُمْ عَبْرَ الْقَضَاءِ عَلَى سَاحِرَةِ الْغَرْبِ الشِّرِّيرَةِ. تَقْبَلُ الْمَجْمُوعَةُ الْمُهِمَّةَ الْخَطِيرَةَ وَتَنْطَلِقُ لِمُوَاجَهَةِ التَّحَدِّي."], ["الْمَشْهَدُ الثَّامِنُ", "تُوَاجِهُ دُورُوثِي سَاحِرَةَ الْغَرْبِ الشِّرِّيرَةَ الَّتِي تُحَاوِلُ سَلْبَهَا الْحِذَاءَ الْفِضِّيَّ بِالْقُوَّةِ. تَقِفُ دُورُوثِي فِي وَجْهِهَا بِثَبَاتٍ وَشَجَاعَةٍ مُتَسَلِّحَةً بِإِرَادَتِهَا رَغْمَ خَوْفِهَا، وَخِلَالَ مُحَاوَلَتِهَا الدِّفَاعَ عَنْ نَفْسِهَا تَقْضِي عَلَى السَّاحِرَةِ نِهَائِيًّا، لِتَنْتَصِرَ بِمَعِيَّةِ أَصْدِقَائِهَا وَتَسْتَعِدَّ لِلْعَوْدَةِ لِلسَّاحِرِ."], ["الْمَشْهَدُ التَّاسِعُ", "تَعُودُ الْمَجْمُوعَةُ مُطَالِبَةً السَّاحِرَ بِتَنْفِيذِ وُعُودِهِ، لِيَكْتَشِفُوا بِالصُّدْفَةِ أَنَّ «السَّاحِرَ الْعَظِيمَ وَالْمُخِيفَ» مَا هُوَ إِلَّا رَجُلٌ عَادِيٌّ وَمُخَادِعٌ كَانَ يَسْتَخْدِمُ الْخُدَعَ الْبَصَرِيَّةَ. وَرَغْمَ ذٰلِكَ، يَمْنَحُ السَّاحِرُ الْفَزَّاعَةَ عَقْلًا، وَرَجُلَ الصَّفِيحِ قَلْبًا، وَالْأَسَدَ شَجَاعَةً سَائِلَةً، مُؤَكِّدًا لَهُمْ أَنَّهُمُ امْتَلَكُوا تِلْكَ الْمَزَايَا طَوَالَ الْوَقْتِ، وَيَعِدُ دُورُوثِي بِالْعَوْدَةِ عَبْرَ الْمِنْطَادِ."], ["الْمَشْهَدُ الْعَاشِرُ", "تَسْتَعِدُّ دُورُوثِي لِلْمُغَادَرَةِ عَبْرَ الْمِنْطَادِ وَسَطَ أَجْوَاءٍ مُؤَثِّرَةٍ مِنَ الْوَدَاعِ وَالِامْتِنَانِ الْمُتَبَادَلِ بَيْنَ الْأَصْدِقَاءِ الَّذِينَ اكْتَمَلَتْ أَرْوَاحُهُمْ بِرِحْلَتِهِمْ. وَلٰكِنْ فِي اللَّحْظَةِ الْأَخِيرَةِ، يَرْكُضُ كَلْبُهَا «تُوتُو» فَتَتْبَعُهُ دُورُوثِي، لِتَفُوتَهَا رِحْلَةُ الْمِنْطَادِ وَيُغَادِرَ السَّاحِرُ دُونَهَا، مِمَّا يَجْعَلُهَا تَبْدُو كَأَنَّهَا فَقَدَتْ فُرْصَةَ الْعَوْدَةِ مُجَدَّدًا."], ["الْمَشْهَدُ الْحَادِيَ عَشَرَ", "تَظْهَرُ السَّاحِرَةُ الطَّيِّبَةُ «غْلِينْدَا» مُجَدَّدًا لِتَكْشِفَ لِدُورُوثِي السِّرَّ الْمُدْهِشَ: الْحِذَاءُ الْفِضِّيُّ كَانَ يَمْتَلِكُ الْقُدْرَةَ عَلَى إِعَادَتِهَا لِلْمَنْزِلِ طَوَالَ الْوَقْتِ، لٰكِنَّهَا كَانَتْ بِحَاجَةٍ لِتِلْكَ التَّجْرِبَةِ لِتَكْتَشِفَ قُوَّتَهَا الدَّاخِلِيَّةَ بِنَفْسِهَا. تُوَدِّعُ دُورُوثِي أَصْدِقَاءَهَا بِحَرَارَةٍ وَتَطْرُقُ كَعْبَيْهَا ثَلَاثَ مَرَّاتٍ لِتَنْتَقِلَ فَوْرًا نَحْوَ مَوْطِنِهَا."], ["الْخَاتِمَةُ", "تَعُودُ دُورُوثِي بِسَلَامٍ إِلَى أَحْضَانِ عَائِلَتِهَا الدَّافِئَةِ فِي كَانْسَاسَ، لِتُؤَكِّدَ لِعَمَّتِهَا وَعَمِّهَا أَنَّ الرِّحْلَةَ عَلَّمَتْهَا دَرْسًا عَظِيمًا؛ فَأَرْضُ أُوزَ لَمْ تَخْذُلْهَا، بَلْ مَنَحَتْهَا مَا هُوَ أَثْمَنُ مِنْ مُجَرَّدِ طَرِيقٍ لِلْعَوْدَةِ، إِذْ كَشَفَتْ لَهَا أَنَّ الْحِكْمَةَ وَالْحُبَّ وَالشَّجَاعَةَ الَّتِي قَطَعَتِ الْعَالَمَ بَحْثًا عَنْهَا كَانَتْ مَوْجُودَةً بِدَاخِلِهَا طَوَالَ الْوَقْتِ، وَأَنَّ أَطْوَلَ الرِّحْلَاتِ هِيَ تِلْكَ الَّتِي تُعَلِّمُنَا أَيْنَ نَنْتَمِي حَقًّا."]], "synTitle": "مُلَخَّصُ مَشَاهِدِ مَسْرَحِيَّةِ: سَاحِرُ أُوزَ الْعَجِيبُ", "synSub": "مُقْتَبَسَةٌ عَنْ رِوَايَةِ ل. فْرَانْك بَاوْم", "credit": ["تَرْجَمَةُ الطَّالِبَةِ: سَلْمَى نِمْر السُّلَيْحَات", "الصَّفُّ: الْعَاشِرُ (و)"], "credits": [["Production Team", [["Esra’a Al-Khatib", "English Supervisor"], ["Dana Al-Shawabkeh", "English Teacher"], ["Abeer Tubeileh", "Drama & Music Teacher"]]], ["Social Media Team", [["Ahmad Al-Deeb", ""], ["Aya Ahmad", ""], ["Moataz Al-Zayadneh", ""]]], ["Art Department", [["Areen Al-Ashhab", ""], ["Ghadeer Dweikat", ""]]]], "thanks": "Ms. Farah Musallam"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stage = $('#stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- text helpers ----------
+const letters = (t, d0) => { let i = 0; return t.split(' ').map(w => `<span style="white-space:nowrap;display:inline-block">${[...w].map(c => `<span class="ch" style="--d:${(d0 + (i++) * 0.035).toFixed(3)}s">${esc(c)}</span>`).join('')}</span>`).join(' '); };
+const words = (t, d0, step = 0.045) => t.split(' ').map((w, i) => `<span class="wd" style="--d:${(d0 + i * step).toFixed(3)}s">${esc(w)}</span>`).join(' ');
+const rv = (d) => `class="rv" style="--d:${d}s"`;
+
+// ---------- slides ----------
+const slides = [];
+slides.push({bg:'emerald', cue:'chime', html:`
+<div class="title-wrap">
+  <div class="poster rv" style="--d:.1s"><img src="img/poster.jpg" alt="Show poster"></div>
+  <div>
+    <div class="pre rv" style="--d:.3s">The Wonderful</div>
+    <h1 class="big">${letters('Wizard of Oz', .5)}</h1>
+    <p class="lead rv" style="--d:1.1s">Meet the cast of our stage production, and follow Dorothy's journey along the Yellow Brick Road.</p>
+    <div class="hint rv" style="--d:1.4s">Wave the wand to begin</div>
+  </div>
+</div>`});
+
+const sc = DATA.scenes, per = 2, nStory = Math.ceil(sc.length / per);
+for (let p = 0; p < nStory; p++) {
+  const part = sc.slice(p * per, p * per + per);
+  const last = p === nStory - 1;
+  slides.push({bg: p < 1 ? 'kansas' : 'emerald', cue: p === 0 ? 'wind' : 'page', html:`
+<div class="story">
+  <div class="kick rv" style="--d:.1s">THE STORY · ${p + 1} / ${nStory}</div>
+  ${p === 0 ? `<h2 class="rv" style="--d:.25s">${esc(DATA.synTitle)}</h2><div class="sub rv" style="--d:.4s">${esc(DATA.synSub)}</div>` : ''}
+  ${part.map((s, i) => `<div class="scene${s[0].includes('خاتم') ? ' fin' : ''}"><h3 ${rv(0.5 + i * 1.6)}>${esc(s[0])}</h3><p ${rv(0.8 + i * 1.6)}>${esc(s[1])}</p></div>`).join('')}
+  ${last ? `<div class="credit rv" style="--d:3.6s">${esc(DATA.credit[0])}<br>${esc(DATA.credit[1])}</div>` : ''}
+</div>`});
+}
+
+slides.push({bg:'emerald', cue:'chime', html:`
+<div class="inter">
+  <svg viewBox="0 0 600 300" class="rv" style="--d:.1s" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ffdc"/><stop offset="1" stop-color="#0b6e4a"/></linearGradient></defs>
+    ${['#e23b3b','#f58a2a','#f5d33a','#2fb36a','#2e6fdc','#7b3fbf'].map((c,i)=>`<path d="M${40+i*12} 300 A${260-i*12} ${240-i*12} 0 0 1 ${560-i*12} 300" fill="none" stroke="${c}" stroke-width="12" opacity=".7"/>`).join('')}
+    <g fill="url(#g1)" stroke="#d8ffec" stroke-width="1">
+      ${[[300,40,22],[262,90,16],[338,90,16],[226,130,13],[374,130,13],[194,170,10],[406,170,10]].map(([x,y,w])=>`<polygon points="${x},${y} ${x+w},${y+70} ${x-w},${y+70}"/><rect x="${x-w}" y="${y+70}" width="${w*2}" height="${230-y}"/>`).join('')}
+    </g>
+  </svg>
+  <div class="pre rv" style="--d:.4s">Meet the</div>
+  <h2 class="big">${letters('Characters', .6)}</h2>
+</div>`});
+
+const frames = ['round','circle','bleed','arch','polar','gem'];
+const bgFor = {narrator:'stage', scarecrow:'straw', tinman:'tin', lion:'lion', glinda:'rose', witch:'night', auntem:'kansas', henry:'kansas', pianist:'stage', dorothy:'kansas'};
+DATA.chars.forEach((c, i) => {
+  const f = frames[i % frames.length];
+  const rev = i % 2 === 1 && f !== 'bleed';
+  const img = `<img src="img/${c.img}.jpg" alt="${esc(c.en)}">`;
+  const ph = f === 'polar' ? `<div class="pol">${img}<span>${esc(c.actor)}</span></div>` : img;
+  slides.push({bg: bgFor[c.img] || 'emerald', cue: c.cue, html:`
+<div class="char ${f === 'bleed' ? 'bleed' : ''} ${rev ? 'rev' : ''}">
+  <div class="ph f-${f} rv" style="--d:.05s">${ph}</div>
+  <div class="tx">
+    <div class="num rv" style="--d:.3s">CHARACTER ${String(i + 1).padStart(2, '0')} OF ${DATA.chars.length}</div>
+    <div class="tag rv" style="--d:.45s;margin-top:8px">${esc(c.tag)}</div>
+    <h2>${letters(c.en, .6)}</h2>
+    <div class="by rv" style="--d:${(0.8 + c.en.length * 0.035).toFixed(2)}s"><i>played by</i><b>${esc(c.actor)}</b></div>
+    <p>${words(c.role, 1.3 + c.en.length * 0.035)}</p>
+  </div>
+</div>`});
+});
+
+slides.push({bg:'emerald', cue:'applause', html:`
+<div class="wide">
+  <div class="hd"><h2>${letters('The Dancers', .1)}</h2><div class="s rv" style="--d:.6s">DANCE ENSEMBLE</div></div>
+  <div class="dgrid">
+    <div class="dphoto rv" style="--d:.3s"><img src="img/dancers.jpg" alt="The dancers on stage"></div>
+    <ul class="names">${DATA.dancers.map((n, i) => `<li ${rv((0.8 + i * 0.18).toFixed(2))}>${esc(n)}</li>`).join('')}</ul>
+  </div>
+</div>`});
+
+slides.push({bg:'emerald', cue:'chime', html:`
+<div class="wide">
+  <div class="hd"><h2>${letters('The Cast', .1)}</h2><div class="s rv" style="--d:.5s">THE WONDERFUL WIZARD OF OZ</div></div>
+  <div class="cast">${DATA.chars.map((c, i) => `<div class="row rv" style="--d:${(0.6 + i * 0.12).toFixed(2)}s"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="c">${esc(c.en)}</span><span class="a">${esc(c.actor)}</span></div>`).join('')}</div>
+</div>`});
+
+slides.push({bg:'emerald', cue:'chime', html:`
+<div class="wide">
+  <div class="hd"><h2>${letters('Behind the Scenes', .1)}</h2></div>
+  <div class="cred">
+    ${DATA.credits.map((g, gi) => `<div class="grp"><h3 ${rv((0.6 + gi * 0.5).toFixed(2))}>${esc(g[0])}</h3>${g[1].map((p, pi) => `<div ${rv((0.8 + gi * 0.5 + pi * 0.15).toFixed(2))}>${esc(p[0])}${p[1] ? `<small>${esc(p[1])}</small>` : ''}</div>`).join('')}</div>`).join('')}
+    <div class="thanks rv" style="--d:2.4s">Special thanks to <b>${esc(DATA.thanks)}</b></div>
+  </div>
+</div>`});
+
+slides.push({bg:'kansas', cue:'finale', html:`
+<div class="fin">
+  <svg viewBox="0 0 220 110" class="rv" style="--d:.1s" aria-hidden="true">
+    <defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c74"/><stop offset="1" stop-color="#9c0a20"/></linearGradient></defs>
+    <path d="M14 76 Q16 42 64 44 L84 44 Q92 64 100 74 L100 88 L22 88 Q8 86 14 76Z" fill="url(#rb)" stroke="#ffd0d8" stroke-width="2"/>
+    <path d="M116 76 Q118 42 166 44 L186 44 Q194 64 202 74 L202 88 L124 88 Q110 86 116 76Z" fill="url(#rb)" stroke="#ffd0d8" stroke-width="2"/>
+    <circle cx="70" cy="52" r="5" fill="#fff3a0"/><circle cx="172" cy="52" r="5" fill="#fff3a0"/>
+  </svg>
+  <div class="quote rv" style="--d:.5s">There's no place like home</div>
+  <p class="lead rv" style="--d:1.4s;margin-inline:auto">Thank you for joining us on the Yellow Brick Road.</p>
+  <button class="again rv" style="--d:1.8s" id="again">Start again</button>
+</div>`});
+
+// build DOM
+slides.forEach((s, i) => {
+  const el = document.createElement('section');
+  el.className = 'slide bg-' + s.bg;
+  el.innerHTML = s.html;
+  stage.appendChild(el);
+  s.el = el;
+});
+const road = $('#road');
+road.innerHTML = slides.map(() => '<i></i>').join('');
+
+// ---------- audio: the show's own music in the background ----------
+const bgm = $('#bgm');
+const A = {music: true, started: false};
+bgm.volume = .8;
+function initAudio() {
+  if (A.started) return;
+  A.started = true;
+  if (A.music) bgm.play().catch(() => { A.started = false; });
+}
+function play() {}
+function wandSound() {}
+$('#mute').addEventListener('click', e => {
+  e.stopPropagation();
+  A.music = !A.music;
+  if (A.music) { A.started = true; bgm.play().catch(() => {}); } else bgm.pause();
+  $('#mx').style.display = A.music ? 'none' : '';
+});
+$('#full').addEventListener('click', e => {
+  e.stopPropagation();
+  try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (err) {}
+});
+
+// ---------- sparkles + wand cursor ----------
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], raf = 0, dpr = 1;
+function size() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+size(); addEventListener('resize', size);
+const COLS = ['#fff6c8', '#f6d365', '#7dffc0', '#ffffff', '#ff9fb0'];
+function spawn(x, y, n, speed = 1) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = (Math.random() * 3 + 1) * speed;
+    parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - speed, life: 1, r: Math.random() * 3 + 1.5, c: COLS[i % COLS.length], star: Math.random() < .4});
+  }
+  if (parts.length > 400) parts.splice(0, parts.length - 400);
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function star(x, y, r) { cx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .4 : r * 1.6; cx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } cx.closePath(); cx.fill(); }
+function tick() {
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += .06; p.vx *= .98; p.life -= .018;
+    cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.c;
+    if (p.star) star(p.x, p.y, p.r); else { cx.beginPath(); cx.arc(p.x, p.y, p.r * .7, 0, 7); cx.fill(); }
+  }
+  cx.globalAlpha = 1;
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+}
+const wand = $('#wand');
+let lastMove = 0;
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  wand.style.opacity = 1; wand.style.transform = `translate(${e.clientX - 6}px,${e.clientY - 6}px)`;
+  const now = performance.now();
+  if (!reduce && now - lastMove > 30) { lastMove = now; spawn(e.clientX, e.clientY, 1, .4); }
+});
+
+// ---------- transitions: a different one on every wave ----------
+const FX = ['iris', 'twister', 'curtain', 'star', 'rainbow', 'flip', 'diagonal', 'drop', 'bubble', 'wipe', 'zoom', 'rise'];
+let fxi = 0;
+function starPoly(x, y, R, n = 5) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? R * .45 : R; pts.push(`${(x + Math.cos(a) * r).toFixed(1)}px ${(y + Math.sin(a) * r).toFixed(1)}px`); }
+  return `polygon(${pts.join(',')})`;
+}
+function transition(inEl, outEl, fx, x, y, dir) {
+  const W = innerWidth, H = innerHeight, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.05;
+  const D = 1100, ease = 'cubic-bezier(.65,0,.25,1)';
+  let kin, kout = [{opacity: 1}, {opacity: 1, offset: .6}, {opacity: 0}], dur = D;
+  switch (dir < 0 ? 'fadeback' : fx) {
+    case 'iris': kin = [{clipPath: `circle(0px at ${x}px ${y}px)`}, {clipPath: `circle(${R}px at ${x}px ${y}px)`}]; break;
+    case 'twister': kin = [{transform: 'rotate(-720deg) scale(.02)', opacity: 0}, {opacity: 1, offset: .3}, {transform: 'none', opacity: 1}];
+      kout = [{transform: 'none', opacity: 1}, {transform: 'rotate(360deg) scale(.1)', opacity: 0}]; dur = 1500; break;
+    case 'curtain': kin = [{clipPath: 'inset(0 50% 0 50%)'}, {clipPath: 'inset(0 0% 0 0%)'}]; break;
+    case 'star': kin = [{clipPath: starPoly(x, y, 1)}, {clipPath: starPoly(x, y, R * 2.4)}]; break;
+    case 'rainbow': kin = [{clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0 0 0)'}];
+      $('#sweep').animate([{opacity: .9, transform: 'translateX(-100%)'}, {opacity: .9, transform: 'translateX(100%)'}], {duration: D, easing: ease}); break;
+    case 'flip': kin = [{transform: 'perspective(1400px) rotateY(-90deg)', opacity: 0}, {transform: 'perspective(1400px) rotateY(-90deg)', opacity: 0, offset: .45}, {transform: 'none', opacity: 1}];
+      kout = [{transform: 'perspective(1400px) rotateY(0)'}, {transform: 'perspective(1400px) rotateY(90deg)', opacity: 1, offset: .45}, {transform: 'perspective(1400px) rotateY(90deg)', opacity: 0}]; dur = 1300; break;
+    case 'diagonal': kin = [{clipPath: 'polygon(0 0,0 0,0 0)'}, {clipPath: `polygon(0 0,${W * 2.1}px 0,0 ${H * 2.1 + W}px)`}]; break;
+    case 'drop': kin = [{transform: `translateY(${-H}px)`}, {transform: 'translateY(0)', offset: .6}, {transform: 'translateY(-26px)', offset: .78}, {transform: 'translateY(0)'}]; dur = 1300; break;
+    case 'bubble': kin = [{clipPath: `circle(0px at 50% 100%)`, transform: 'scale(1.15)'}, {clipPath: `circle(${Math.hypot(W / 2, H) * 1.05}px at 50% 100%)`, transform: 'scale(1)'}]; break;
+    case 'wipe': kin = [{clipPath: 'inset(100% 0 0 0)'}, {clipPath: 'inset(0 0 0 0)'}]; break;
+    case 'zoom': kin = [{transform: 'scale(2.2)', opacity: 0}, {transform: 'scale(1)', opacity: 1}];
+      kout = [{transform: 'scale(1)', opacity: 1}, {transform: 'scale(.6)', opacity: 0}]; break;
+    case 'rise': kin = [{transform: `translateY(${H}px) scale(.9)`}, {transform: 'none'}]; kout = [{transform: 'none', opacity: 1}, {transform: 'scale(.9)', opacity: .2}]; break;
+    default: kin = [{opacity: 0, transform: 'translateX(-40px)'}, {opacity: 1, transform: 'none'}]; kout = [{opacity: 1}, {opacity: 0}]; dur = 700;
+  }
+  if (reduce) { kin = [{opacity: 0}, {opacity: 1}]; kout = [{opacity: 1}, {opacity: 0}]; dur = 500; }
+  inEl.style.zIndex = 2; if (outEl) outEl.style.zIndex = 1;
+  const a = inEl.animate(kin, {duration: dur, easing: ease});
+  if (outEl) outEl.animate(kout, {duration: dur, easing: ease}).onfinish = () => { outEl.classList.remove('on', 'go'); outEl.style.zIndex = ''; };
+  return dur;
+}
+
+// ---------- navigation ----------
+let cur = -1, busy = false;
+function show(i, x = innerWidth / 2, y = innerHeight / 2, dir = 1) {
+  if (i < 0 || i >= slides.length || i === cur) return;
+  const s = slides[i], old = cur >= 0 ? slides[cur].el : null;
+  busy = true;
+  s.el.classList.remove('go'); void s.el.offsetWidth;
+  s.el.classList.add('on');
+  const fx = FX[fxi++ % FX.length];
+  const dur = cur < 0 ? 0 : transition(s.el, old, fx, x, y, dir);
+  if (cur >= 0 && fx === 'twister' && dir > 0) play('wind');
+  cur = i;
+  setTimeout(() => { s.el.classList.add('go'); }, cur === 0 && !old ? 50 : dur * .55);
+  setTimeout(() => { busy = false; }, Math.max(350, dur * .7));
+  setTimeout(() => play(s.cue), dur * .5);
+  $('#ct').textContent = `${i + 1} / ${slides.length}`;
+  [...road.children].forEach((b, k) => b.classList.toggle('f', k <= i));
+  [1, 2].forEach(k => { const n = slides[i + k]; if (n) n.el.querySelectorAll('img').forEach(im => { im.loading = 'eager'; }); });
+}
+function go(d, x, y) {
+  initAudio();
+  if (busy) return;
+  const t = cur + d;
+  if (t >= slides.length) return;
+  if (x != null && !reduce) spawn(x, y, 34, 1.4);
+  wandSound();
+  show(t, x ?? innerWidth / 2, y ?? innerHeight / 2, d);
+}
+let down = null;
+addEventListener('pointerdown', e => { if (e.target.closest('button')) return; down = {x: e.clientX, y: e.clientY, t: Date.now()}; });
+addEventListener('pointerup', e => {
+  if (!down || e.target.closest('button')) { down = null; return; }
+  const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1, e.clientX, e.clientY);
+  else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) go(1, e.clientX, e.clientY);
+  down = null;
+});
+$('#next').addEventListener('click', e => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); go(1, r.left + r.width / 2, r.top + r.height / 2); });
+$('#prev').addEventListener('click', e => { e.stopPropagation(); go(-1); });
+$('#again').addEventListener('click', e => { e.stopPropagation(); initAudio(); busy = false; show(0, e.clientX, e.clientY, 1); });
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); go(1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
+});
+document.querySelectorAll('img').forEach((im, k) => { if (k > 3) im.loading = 'lazy'; });
+show(0);
+}
+</script>
+
+</body>
+</html>
